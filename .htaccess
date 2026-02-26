@@ -1,0 +1,14 @@
+# RewriteEngine On
+
+# # Redirect /index or /index.php to /
+# RewriteCond %{THE_REQUEST} /index(\.php)? [NC]
+# RewriteRule ^(index(\.php)?)$ / [R=301,L]
+
+# # Redirect .php URLs to clean URLs (EXCEPT send-email.php)
+# RewriteCond %{THE_REQUEST} \s/+((?!send-email).+?)\.php [NC]
+# RewriteRule ^ %1 [R=301,L]
+
+# # Serve clean URLs by appending .php internally
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.*)$ $1.php [L]
